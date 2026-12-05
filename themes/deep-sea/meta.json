@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Deep Sea",
+  "description": "Cool navy and teal, as quiet as deep water. Square-ish corners and the default type scale.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["blue", "cool", "calm"]
+}

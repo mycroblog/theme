@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Sakura",
+  "description": "Cherry blossom pinks over a faint blush, with rounded corners.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["pink", "soft", "spring"]
+}

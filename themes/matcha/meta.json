@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Matcha",
+  "description": "Soft tea greens on warm paper, with generous rounded corners.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["green", "soft", "rounded"]
+}

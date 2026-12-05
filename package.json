@@ -1,0 +1,31 @@
+{
+  "name": "mycroblog-theme",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "bun fmt --check && bun run lint && bun run typecheck && bun test && bun run validate",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc -p .",
+    "validate": "bun scripts/validate.ts",
+    "new": "bun scripts/new-theme.ts",
+    "contract:sync": "bun scripts/sync-contract.ts",
+    "dev": "bun scripts/gen-public.ts && vite --config app/vite.config.ts",
+    "build": "bun scripts/gen-public.ts && vite build --config app/vite.config.ts",
+    "preview": "vite preview --config app/vite.config.ts",
+    "screenshots": "bun scripts/screenshots.ts",
+    "deploy": "bash deploy/deploy.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "oxlint": "1.95.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}

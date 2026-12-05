@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Default",
+  "description": "The look of mycroblog with no overrides: warm neutral surfaces and the coral accent. Apply it to go back to the default.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["default", "warm", "coral"]
+}

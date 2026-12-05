@@ -1,0 +1,8 @@
+[install]
+# `bun add` writes exact versions; every dependency is pinned.
+exact = true
+# Never resolve a version published less than three days ago, transitive ones included.
+minimumReleaseAge = 259200
+
+[fmt]
+printWidth = 120

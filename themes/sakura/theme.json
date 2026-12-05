@@ -1,0 +1,72 @@
+{
+  "tokens": [
+    {
+      "token": "color-surface",
+      "light": "#fffafb",
+      "dark": "#211618"
+    },
+    {
+      "token": "color-text",
+      "light": "#2b1418",
+      "dark": "#f7e6e9"
+    },
+    {
+      "token": "color-muted-text",
+      "light": "#7a535b",
+      "dark": "#b9969d"
+    },
+    {
+      "token": "color-accent",
+      "light": "#f48fb1",
+      "dark": "#f48fb1"
+    },
+    {
+      "token": "color-on-accent",
+      "light": "#2b0a14",
+      "dark": "#2b0a14"
+    },
+    {
+      "token": "color-accent-text",
+      "light": "#b03a64",
+      "dark": "#f7a6c2"
+    },
+    {
+      "token": "color-surface-raised",
+      "light": "#fbeef1",
+      "dark": "#2f1f23"
+    },
+    {
+      "token": "color-surface-raised-hover",
+      "light": "#f6e1e6",
+      "dark": "#3a272c"
+    },
+    {
+      "token": "color-surface-raised-pressed",
+      "light": "#f0d3da",
+      "dark": "#463036"
+    },
+    {
+      "token": "color-surface-hover",
+      "light": "#fdf4f6",
+      "dark": "#271a1d"
+    },
+    {
+      "token": "color-surface-pressed",
+      "light": "#fcf0f3",
+      "dark": "#2c1d21"
+    },
+    {
+      "token": "color-quote-bar",
+      "light": "#98767d",
+      "dark": "#8a6b72"
+    },
+    {
+      "token": "radius-control",
+      "value": "0.75rem"
+    },
+    {
+      "token": "radius-overlay",
+      "value": "1rem"
+    }
+  ]
+}

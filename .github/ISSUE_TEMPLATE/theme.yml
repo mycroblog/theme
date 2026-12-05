@@ -1,0 +1,11 @@
+name: Theme request
+description: Propose a theme, or ask for a change to one
+labels: [theme]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The theme
+      description: Its mood, its colors, a reference picture. If you have a theme.json, paste it or a playground link.
+    validations:
+      required: true

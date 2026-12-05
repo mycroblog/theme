@@ -1,0 +1,88 @@
+{
+  "tokens": [
+    {
+      "token": "color-surface",
+      "light": "#fbfaff",
+      "dark": "#18161f"
+    },
+    {
+      "token": "color-text",
+      "light": "#1e1a2b",
+      "dark": "#ece8f7"
+    },
+    {
+      "token": "color-muted-text",
+      "light": "#5f5873",
+      "dark": "#a29bb8"
+    },
+    {
+      "token": "color-accent",
+      "light": "#7c5cd6",
+      "dark": "#b39cff"
+    },
+    {
+      "token": "color-on-accent",
+      "light": "#ffffff",
+      "dark": "#160f2b"
+    },
+    {
+      "token": "color-accent-text",
+      "light": "#5b3fb0",
+      "dark": "#c2b0ff"
+    },
+    {
+      "token": "color-surface-raised",
+      "light": "#f1eefb",
+      "dark": "#231f2e"
+    },
+    {
+      "token": "color-surface-raised-hover",
+      "light": "#e6e1f7",
+      "dark": "#2c273a"
+    },
+    {
+      "token": "color-surface-raised-pressed",
+      "light": "#dad3f1",
+      "dark": "#363047"
+    },
+    {
+      "token": "color-surface-hover",
+      "light": "#f6f4fd",
+      "dark": "#1d1a26"
+    },
+    {
+      "token": "color-surface-pressed",
+      "light": "#f3f0fc",
+      "dark": "#211e2b"
+    },
+    {
+      "token": "color-quote-bar",
+      "light": "#827a9c",
+      "dark": "#7a7294"
+    },
+    {
+      "token": "text-body",
+      "value": "1rem"
+    },
+    {
+      "token": "text-body--line-height",
+      "value": "1.7"
+    },
+    {
+      "token": "text-reading",
+      "value": "1.125rem"
+    },
+    {
+      "token": "text-reading--line-height",
+      "value": "1.85"
+    },
+    {
+      "token": "text-caption",
+      "value": "0.8125rem"
+    },
+    {
+      "token": "text-title",
+      "value": "1.25rem"
+    }
+  ]
+}

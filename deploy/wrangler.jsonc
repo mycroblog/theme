@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MIT
+//
+// The Cloudflare Worker that serves the catalog at https://themes.mycroblog.dev: the built SPA (dist/, `bun run build`)
+// as static assets, and the screenshots (`bun run screenshots`) from the R2 bucket `mycroblog-themes` under /shots/.
+// deploy/deploy.sh uploads the screenshots and runs `wrangler deploy` with this file.
+//
+// It declares no route and no custom domain: binding themes.mycroblog.dev to the Worker, creating the bucket, and the
+// API token belong to the infrastructure side (see README, "Deploying").
+{
+  "name": "mycroblog-themes",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    // /themes/<id> gets its link preview image from the Worker; /shots/ comes from R2. Every other path is an asset.
+    "run_worker_first": ["/themes/*", "/shots/*"],
+    "not_found_handling": "single-page-application",
+  },
+  "r2_buckets": [{ "binding": "SHOTS", "bucket_name": "mycroblog-themes" }],
+}

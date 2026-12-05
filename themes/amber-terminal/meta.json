@@ -1,0 +1,11 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Amber Terminal",
+  "description": "Phosphor amber on a dark screen, square corners and a monospace face when one is installed.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["amber", "retro", "monospace", "square"],
+  "fonts": ["JetBrains Mono", "IBM Plex Mono"]
+}

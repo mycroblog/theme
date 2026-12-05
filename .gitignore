@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tmp/
+.wrangler/
+app/public/t/
+screenshots/
+test-results/
+playwright-report/
+.env
+.env.*
+.claude/settings.local.json

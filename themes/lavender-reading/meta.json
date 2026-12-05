@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Lavender Reading",
+  "description": "Calm violets with a larger type scale and looser lines, for long reading.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["purple", "large-text", "reading"]
+}

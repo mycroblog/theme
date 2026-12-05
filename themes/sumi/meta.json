@@ -1,0 +1,10 @@
+{
+  "$schema": "../../contract/meta.schema.json",
+  "name": "Sumi",
+  "description": "Ink on paper: pure black and white, no hue and square corners.",
+  "author": {
+    "name": "mycroblog",
+    "url": "https://github.com/mycroblog"
+  },
+  "tags": ["monochrome", "high-contrast", "square"]
+}
