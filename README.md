@@ -62,4 +62,6 @@ Or start in the browser at <https://themes.mycroblog.dev/playground>. See [CONTR
 ## Licenses
 
 The code is [MIT](LICENSE). The themes under `themes/` are [CC0 1.0](themes/LICENSE): use them anywhere, no credit
-needed. mycroblog itself is AGPL-3.0; this repository holds none of its code, only the token contract as data.
+needed. The mycroblog wordmark and icon under `app/public/brand/` are by the mycroblog project under
+[CC BY 4.0](app/public/brand/LICENSE.txt), recolored in a rainbow ([what changed](app/public/brand/README.md)).
+mycroblog itself is AGPL-3.0; this repository holds none of its code, only the token contract as data.

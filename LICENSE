@@ -25,3 +25,7 @@ SOFTWARE.
 The theme files under themes/ (each theme's theme.json and meta.json) are not
 covered by this license: they are dedicated to the public domain under
 CC0 1.0 Universal (themes/LICENSE). Use them anywhere, with no attribution.
+
+The mycroblog wordmark and icon under app/public/brand/ are not covered by
+this license either: they are by the mycroblog project under CC BY 4.0
+(app/public/brand/LICENSE.txt), recolored as app/public/brand/README.md says.

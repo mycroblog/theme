@@ -31,6 +31,9 @@ that previews them, and the site at <https://themes.mycroblog.dev>.
 - **Licenses.** Code is MIT; theme files are CC0-1.0 (`themes/LICENSE`). `mycroblog/my` is **AGPL-3.0**: never copy
   its code (components, CSS, scripts) here. Its token names, kinds, defaults and limits are the public contract and come
   in only as data through `bun run contract:sync`. The preview's components are this repository's own.
+- The brand files in `app/public/brand/` are CC BY 4.0, derived from `mycroblog/my` `web/brand/`. A change to them
+  updates the list of changes in `app/public/brand/README.md`, and the site's footer keeps the attribution.
+- The site's chrome is monochrome; color on a page belongs to the themes and the brand.
 - **Never weaken a check to make a change pass** (the validator, a test, a lint rule). A theme that fails contrast gets
   new colors, not a looser rule. The validator may only be as strict as a server or stricter (canonical form).
 - `theme.json` holds `tokens` and nothing else; entries hold `token` and `light`/`dark` (colors) or `value`. The CLI
