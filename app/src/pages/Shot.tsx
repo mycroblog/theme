@@ -2,7 +2,7 @@
 
 // The bare preview of a theme in one scheme, for scripts/screenshots.ts.
 
-import { brandUrl, themeById } from "../catalog.ts";
+import { themeById, themeLogos } from "../catalog.ts";
 import { MockApp } from "../preview/MockApp.tsx";
 import { ThemeScope } from "../preview/ThemeScope.tsx";
 
@@ -12,7 +12,7 @@ export function Shot({ id, scheme }: { id: string; scheme: "light" | "dark" }) {
   return (
     <ThemeScope tokens={theme.document.tokens} scheme={scheme} className="shot">
       <div data-shot="ready">
-        <MockApp icon={brandUrl(theme, "icon.svg")} />
+        <MockApp logos={themeLogos(theme)} />
       </div>
     </ThemeScope>
   );

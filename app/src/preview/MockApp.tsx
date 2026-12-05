@@ -73,19 +73,19 @@ const icons = {
 };
 
 /** The mock screen: a navigation column, a timeline with a composer, and a side column with a menu and a dialog. */
-/** `icon` is the URL of the server's icon in the theme's colors; without one, the mark is a square of the accent. */
-export function MockApp({ compact = false, icon }: { compact?: boolean; icon?: string | undefined }) {
+/**
+ * The mock screen. `logos` take the place of the mark at the top of the navigation, as a server shows its logo there
+ * (the dark logo on dark backgrounds), or the built-in wordmark while it has none; the server's name is only the link's
+ * label then, as on a server.
+ */
+export function MockApp({ compact = false, logos }: { compact?: boolean; logos: { light: string; dark: string } }) {
   return (
     <div className={`m-app ${compact ? "m-compact" : ""}`}>
       <nav className="m-nav" aria-label="Mock navigation">
-        <div className="m-brand">
-          {icon === undefined ? (
-            <span className="m-brand-mark" aria-hidden="true" />
-          ) : (
-            <img className="m-brand-icon" src={icon} alt="" />
-          )}
-          <span className="m-brand-name">example.social</span>
-        </div>
+        <span className="m-brand" role="img" aria-label="example.social">
+          <img className="m-logo m-logo-light" src={logos.light} alt="" />
+          <img className="m-logo m-logo-dark" src={logos.dark} alt="" />
+        </span>
         {(
           [
             ["home", "Home", true],

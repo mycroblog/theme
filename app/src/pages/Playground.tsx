@@ -4,10 +4,9 @@
 // The theme travels in the URL's fragment, so a link shares it without any server.
 
 import { useEffect, useMemo, useState } from "react";
-import { brandSvg } from "../../../lib/brand.ts";
 import { colorTokens } from "../../../lib/contract.ts";
 import { validateDocument, type Scheme, type ThemeDocument, type TokenOverride } from "../../../lib/theme.ts";
-import { themeById, themes } from "../catalog.ts";
+import { logosOf, themeById, themes } from "../catalog.ts";
 import { ApplySection, ContrastTable, CopyButton, documentText } from "../parts.tsx";
 import { MockApp } from "../preview/MockApp.tsx";
 import { ThemeScope } from "../preview/ThemeScope.tsx";
@@ -70,13 +69,8 @@ export function Playground() {
     setText(documentText({ tokens: next }));
   };
 
-  const iconUrl = useMemo(
-    () =>
-      problems.length === 0 && tokens.length > 0
-        ? `data:image/svg+xml,${encodeURIComponent(brandSvg(tokens, "icon", "playground"))}`
-        : undefined,
-    [problems, tokens],
-  );
+  // A theme a server refuses keeps the built-in wordmark: its colors may not even parse.
+  const logos = useMemo(() => logosOf(problems.length === 0 ? tokens : []), [problems, tokens]);
 
   const shareUrl = () => `${location.origin}/playground#t=${encode(JSON.stringify(doc ?? {}))}`;
 
@@ -187,7 +181,7 @@ export function Playground() {
             ))}
           </div>
           <ThemeScope tokens={tokens} scheme={scheme} className="stage-pane">
-            <MockApp compact icon={iconUrl} />
+            <MockApp compact logos={logos} />
           </ThemeScope>
           <h2>Contrast</h2>
           <ContrastTable tokens={problems.some((p) => !p.path.startsWith("contrast")) ? [] : tokens} />

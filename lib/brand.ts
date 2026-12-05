@@ -12,7 +12,7 @@
 // toward warmer hues, as the official oranges are to the coral.
 
 import { body, iconRadius, iconTransform, strokes, wordmarkViewBox } from "./brand-glyph.ts";
-import { colorOf, type TokenOverride } from "./theme.ts";
+import { colorOf, type Scheme, type TokenOverride } from "./theme.ts";
 
 export type BrandKind = "icon" | "logo" | "logo-dark";
 
@@ -134,6 +134,21 @@ ${glyph(c.body, c.strokes)}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${wordmarkViewBox}">
 ${comment}
 ${glyph(c.body, c.strokes)}
+</svg>
+`;
+}
+
+/** The colors of the built-in wordmark of mycroblog/my (Wordmark-Primary-Color.svg and Wordmark-DarkBg.svg). */
+const builtin = { light: "#ff6b6b", dark: "#ffffff", strokes: ["#ffb347", "#ff8265", "#ffa62b"] } as const;
+
+/**
+ * The built-in wordmark a server shows while it has no logo of its own, for `scheme`: the "my" in the coral on light
+ * backgrounds and in white on dark ones, with the strokes in the official oranges.
+ */
+export function builtinWordmark(scheme: Scheme): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${wordmarkViewBox}">
+<!-- The mycroblog wordmark, by the mycroblog project, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). -->
+${glyph(builtin[scheme], builtin.strokes)}
 </svg>
 `;
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, test } from "bun:test";
-import { brandKinds, brandSvg, strokeColors } from "./brand.ts";
+import { brandKinds, brandSvg, builtinWordmark, strokeColors } from "./brand.ts";
 import { contrastRatio } from "./theme.ts";
 
 // What the server's sanitizer keeps (internal/domain/instance/brand_svg.go of mycroblog/my); the output must need no
@@ -63,4 +63,10 @@ test("strokes move toward the color they stand on, and a gray stays gray", () =>
   expect(a).toMatch(/^#([0-9a-f]{2})\1\1$/);
   expect(Number.parseInt(a.slice(1, 3), 16)).toBeGreaterThan(0x80);
   expect(Number.parseInt(strokeColors("#808080", "#000000")[0].slice(1, 3), 16)).toBeLessThan(0x80);
+});
+
+test("the built-in wordmark has the official colors", () => {
+  expect(builtinWordmark("light")).toContain('fill="#ff6b6b"');
+  expect(builtinWordmark("dark")).toContain('fill="#ffffff"');
+  expect(builtinWordmark("dark")).toContain('fill="#ffb347"');
 });

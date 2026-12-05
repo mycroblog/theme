@@ -268,6 +268,11 @@ export function BrandSection({ theme }: { theme: Theme }) {
           Your browser draws the PNG versions (favicons, app icons, the mail logo, the link preview) from them as it
           uploads. An app installed on a desktop keeps its old icon until it is installed again.
         </li>
+        <li>
+          The sign-in and other pages of their own show the dark logo on dark backgrounds; the web client&rsquo;s header
+          shows the logo in both schemes until{" "}
+          <a href="https://github.com/mycroblog/my/issues/3753">mycroblog/my#3753</a> is fixed.
+        </li>
       </ol>
       <p className="note">
         The mark is by the mycroblog project under CC BY 4.0, recolored here; each file names the license and the change

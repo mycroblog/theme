@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { stylesheet } from "../../../lib/theme.ts";
-import { brandUrl, themeById } from "../catalog.ts";
+import { themeById, themeLogos } from "../catalog.ts";
 import { ApplySection, BrandSection, ContrastTable, CopyButton, TokenTable } from "../parts.tsx";
 import { MockApp } from "../preview/MockApp.tsx";
 import { ThemeScope } from "../preview/ThemeScope.tsx";
@@ -66,7 +66,7 @@ export function ThemePage({ id }: { id: string }) {
       <div className={`stage stage-${view}`}>
         {(view === "both" ? (["light", "dark"] as const) : [view]).map((scheme) => (
           <ThemeScope key={scheme} tokens={doc.tokens} scheme={scheme} className="stage-pane">
-            <MockApp compact={view === "both"} icon={brandUrl(theme, "icon.svg")} />
+            <MockApp compact={view === "both"} logos={themeLogos(theme)} />
           </ThemeScope>
         ))}
       </div>
