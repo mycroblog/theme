@@ -59,6 +59,12 @@
   flex: none;
 }
 
+.m-brand-icon {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  flex: none;
+}
+
 .m-brand-name {
   overflow: hidden;
   text-overflow: ellipsis;

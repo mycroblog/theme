@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 
 // Writes the files the site serves beside the SPA, under app/public/ (ignored by git): t/<id>.json, each theme's
-// document as `my instance theme set` reads it, t/<id>.css, the stylesheet a server would serve for it, and t/index.json,
-// the catalog. It refuses to write while any theme fails validation.
+// document as `my instance theme set` reads it, t/<id>.css, the stylesheet a server would serve for it, t/<id>/icon.svg,
+// logo.svg and logo-dark.svg, the mycroblog mark in its colors (lib/brand.ts; not for Default, whose server keeps the
+// built-in images), and t/index.json, the catalog. It refuses to write while any theme fails validation.
 //
 //   bun scripts/gen-public.ts
 
@@ -10,6 +11,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { contract } from "../lib/contract.ts";
 import { loadThemes } from "../lib/load.ts";
+import { brandFile, brandKinds, brandSvg } from "../lib/brand.ts";
 import { stylesheet } from "../lib/theme.ts";
 
 const out = resolve(import.meta.dir, "../app/public/t");
@@ -29,6 +31,11 @@ for (const { theme } of themes) {
     resolve(out, `${theme.id}.css`),
     `/* ${theme.meta.name}: https://themes.mycroblog.dev/themes/${theme.id} (CC0-1.0) */\n${stylesheet(theme.document)}`,
   );
+  if (theme.document.tokens.length > 0) {
+    for (const kind of brandKinds) {
+      await Bun.write(resolve(out, theme.id, brandFile(kind)), brandSvg(theme.document.tokens, kind, theme.meta.name));
+    }
+  }
   index.push({
     id: theme.id,
     ...theme.meta,

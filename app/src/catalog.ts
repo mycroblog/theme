@@ -23,5 +23,9 @@ export const themeById = new Map(themes.map((t) => [t.id, t]));
 
 export const allTags = [...new Set(themes.flatMap((t) => t.meta.tags))].toSorted();
 
+/** The URL of a theme's file of the mark (lib/brand.ts), written by scripts/gen-public.ts; none for Default. */
+export const brandUrl = (theme: Theme, file: string) =>
+  theme.document.tokens.length === 0 ? undefined : `/t/${theme.id}/${file}`;
+
 /** Where the site is served, for the commands it shows. */
 export const siteOrigin = "https://themes.mycroblog.dev";

@@ -3,9 +3,10 @@
 // Parts shared by the pages: copying, the token and contrast tables, how to apply a theme, the small preview.
 
 import { useState } from "react";
+import { brandColors, brandFile, brandKinds, type BrandKind } from "../../lib/brand.ts";
 import { contract } from "../../lib/contract.ts";
-import { contrastResults, type Scheme, type ThemeDocument, type TokenOverride } from "../../lib/theme.ts";
-import { siteOrigin } from "./catalog.ts";
+import { contrastResults, type Scheme, type Theme, type ThemeDocument, type TokenOverride } from "../../lib/theme.ts";
+import { brandUrl, siteOrigin } from "./catalog.ts";
 import { ThemeScope } from "./preview/ThemeScope.tsx";
 
 export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
@@ -206,6 +207,72 @@ export function MiniPreview({ tokens }: { tokens: readonly TokenOverride[] }) {
           </div>
         </ThemeScope>
       ))}
+    </div>
+  );
+}
+
+const brandLabels: Record<BrandKind, { name: string; field: string }> = {
+  icon: { name: "Icon", field: "Icon" },
+  logo: { name: "Logo", field: "Logo" },
+  "logo-dark": { name: "Dark logo", field: "Logo for dark backgrounds" },
+};
+
+/** The mycroblog icon and logos in the theme's colors (lib/brand.ts), and how to upload them. */
+export function BrandSection({ theme }: { theme: Theme }) {
+  if (brandUrl(theme, "icon.svg") === undefined) {
+    return (
+      <p>
+        Default uses the built-in mycroblog icon and logo. To go back to them, clear yours in{" "}
+        <strong>Server settings › Icon and logo</strong>, or with <code>my instance brand clear icon</code> (and{" "}
+        <code>logo</code>, <code>logo_dark</code>).
+      </p>
+    );
+  }
+  const iconBackground = brandColors(theme.document.tokens, "icon").background;
+  return (
+    <div className="brand">
+      <p>
+        The mycroblog mark in this theme&rsquo;s colors, so that the favicon, the installed app&rsquo;s icon, the header
+        and the mail follow the theme too.
+      </p>
+      <ul className="brand-grid">
+        {brandKinds.map((kind) => {
+          const src = brandUrl(theme, brandFile(kind))!;
+          const { background } = brandColors(theme.document.tokens, kind);
+          return (
+            <li key={kind}>
+              <div className={`brand-tile brand-${kind}`} style={kind === "icon" ? undefined : { background }}>
+                <img src={src} alt={`${brandLabels[kind].name} of ${theme.meta.name}`} />
+                {kind === "icon" && <img className="brand-favicon" src={src} alt="" width="32" height="32" />}
+              </div>
+              <div className="row">
+                <strong>{brandLabels[kind].name}</strong>
+                <a className="button" href={src} download={`${theme.id}-${brandFile(kind)}`}>
+                  Download {brandFile(kind)}
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <ol>
+        <li>
+          Open <strong>Server settings › Icon and logo</strong> and upload <code>icon.svg</code> as the icon,{" "}
+          <code>logo.svg</code> as the logo and <code>logo-dark.svg</code> as the logo for dark backgrounds.
+        </li>
+        <li>
+          For the icon, choose <code>{iconBackground}</code> as the background color, so that the iOS home screen icon
+          and the maskable app icon are filled with the accent to their edges.
+        </li>
+        <li>
+          Your browser draws the PNG versions (favicons, app icons, the mail logo, the link preview) from them as it
+          uploads. An app installed on a desktop keeps its old icon until it is installed again.
+        </li>
+      </ol>
+      <p className="note">
+        The mark is by the mycroblog project under CC BY 4.0, recolored here; each file names the license and the change
+        in a comment. A server&rsquo;s sanitizer drops comments from what it stores.
+      </p>
     </div>
   );
 }

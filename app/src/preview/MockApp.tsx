@@ -73,12 +73,17 @@ const icons = {
 };
 
 /** The mock screen: a navigation column, a timeline with a composer, and a side column with a menu and a dialog. */
-export function MockApp({ compact = false }: { compact?: boolean }) {
+/** `icon` is the URL of the server's icon in the theme's colors; without one, the mark is a square of the accent. */
+export function MockApp({ compact = false, icon }: { compact?: boolean; icon?: string | undefined }) {
   return (
     <div className={`m-app ${compact ? "m-compact" : ""}`}>
       <nav className="m-nav" aria-label="Mock navigation">
         <div className="m-brand">
-          <span className="m-brand-mark" aria-hidden="true" />
+          {icon === undefined ? (
+            <span className="m-brand-mark" aria-hidden="true" />
+          ) : (
+            <img className="m-brand-icon" src={icon} alt="" />
+          )}
           <span className="m-brand-name">example.social</span>
         </div>
         {(
@@ -89,11 +94,11 @@ export function MockApp({ compact = false }: { compact?: boolean }) {
             ["user", "Profile", false],
             ["gear", "Settings", false],
           ] as const
-        ).map(([icon, label, current]) => (
+        ).map(([name, label, current]) => (
           <span key={label} className={`m-nav-item ${current ? "is-current" : ""}`}>
-            <Icon d={icons[icon]} />
+            <Icon d={icons[name]} />
             <span>{label}</span>
-            {icon === "bell" && <span className="m-badge">3</span>}
+            {name === "bell" && <span className="m-badge">3</span>}
           </span>
         ))}
         <button type="button" className="m-button m-primary m-wide">

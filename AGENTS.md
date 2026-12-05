@@ -33,6 +33,8 @@ that previews them, and the site at <https://themes.mycroblog.dev>.
   in only as data through `bun run contract:sync`. The preview's components are this repository's own.
 - The brand files in `app/public/brand/` are CC BY 4.0, derived from `mycroblog/my` `web/brand/`. A change to them
   updates the list of changes in `app/public/brand/README.md`, and the site's footer keeps the attribution.
+- Each theme's icon and logos (`lib/brand.ts`, served at `/t/<id>/`) must pass the server's SVG sanitizer unchanged:
+  `lib/brand.test.ts` holds the elements and attributes it keeps. They are CC BY 4.0, as the glyph they come from.
 - The site's chrome is monochrome; color on a page belongs to the themes and the brand.
 - **Never weaken a check to make a change pass** (the validator, a test, a lint rule). A theme that fails contrast gets
   new colors, not a looser rule. The validator may only be as strict as a server or stricter (canonical form).

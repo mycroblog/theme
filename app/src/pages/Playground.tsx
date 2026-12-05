@@ -4,6 +4,7 @@
 // The theme travels in the URL's fragment, so a link shares it without any server.
 
 import { useEffect, useMemo, useState } from "react";
+import { brandSvg } from "../../../lib/brand.ts";
 import { colorTokens } from "../../../lib/contract.ts";
 import { validateDocument, type Scheme, type ThemeDocument, type TokenOverride } from "../../../lib/theme.ts";
 import { themeById, themes } from "../catalog.ts";
@@ -49,7 +50,10 @@ export function Playground() {
   const [scheme, setScheme] = useState<Scheme>("light");
   const { doc, error } = useMemo(() => parse(text), [text]);
   const problems = useMemo(() => (doc === undefined ? [] : validateDocument(doc)), [doc]);
-  const tokens: TokenOverride[] = Array.isArray(doc?.tokens) ? doc.tokens.filter((t) => typeof t === "object") : [];
+  const tokens: TokenOverride[] = useMemo(
+    () => (Array.isArray(doc?.tokens) ? doc.tokens.filter((t) => typeof t === "object") : []),
+    [doc],
+  );
 
   useEffect(() => {
     document.title = "Playground — mycroblog themes";
@@ -65,6 +69,14 @@ export function Playground() {
     else next.push(updated);
     setText(documentText({ tokens: next }));
   };
+
+  const iconUrl = useMemo(
+    () =>
+      problems.length === 0 && tokens.length > 0
+        ? `data:image/svg+xml,${encodeURIComponent(brandSvg(tokens, "icon", "playground"))}`
+        : undefined,
+    [problems, tokens],
+  );
 
   const shareUrl = () => `${location.origin}/playground#t=${encode(JSON.stringify(doc ?? {}))}`;
 
@@ -175,7 +187,7 @@ export function Playground() {
             ))}
           </div>
           <ThemeScope tokens={tokens} scheme={scheme} className="stage-pane">
-            <MockApp compact />
+            <MockApp compact icon={iconUrl} />
           </ThemeScope>
           <h2>Contrast</h2>
           <ContrastTable tokens={problems.some((p) => !p.path.startsWith("contrast")) ? [] : tokens} />
