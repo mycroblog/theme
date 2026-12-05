@@ -19,7 +19,7 @@ export function App() {
     <div className="site">
       <header className="site-header">
         <Link href="/" className="site-name">
-          <img src="/favicon.svg" alt="" width="24" height="24" /> mycroblog themes
+          <img src="/brand/wordmark.svg" alt="my" width="66" height="38" /> themes
         </Link>
         <nav>
           <Link href="/">Themes</Link>
@@ -35,8 +35,11 @@ export function App() {
       </main>
       <footer className="site-footer">
         <p>
-          Themes are CC0: use them anywhere, no credit needed. The site&rsquo;s code is MIT. Checked against the tokens
-          of mycroblog/my at{" "}
+          Themes are CC0: use them anywhere, no credit needed. The site&rsquo;s code is MIT. The mycroblog wordmark and
+          icon are by the mycroblog project, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+          recolored in a rainbow (
+          <a href="https://github.com/mycroblog/theme/blob/main/app/public/brand/README.md">about the brand files</a>).
+          Checked against the tokens of mycroblog/my at{" "}
           <a href={`https://github.com/${contract.source.repository}/commit/${contract.source.commit}`}>
             {contract.source.commit.slice(0, 7)}
           </a>

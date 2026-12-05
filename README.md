@@ -1,7 +1,24 @@
-# mycroblog themes
+<div align="center">
+  <img src="app/public/brand/wordmark.svg" alt="my" width="240">
+</div>
 
-Themes for [mycroblog](https://github.com/mycroblog/my) servers, and the site that previews them:
-<https://themes.mycroblog.dev>.
+<h1 align="center">mycroblog themes</h1>
+
+<p align="center">
+  Themes for <a href="https://github.com/mycroblog/my">mycroblog</a> servers, and the site that previews them:
+  <a href="https://themes.mycroblog.dev">themes.mycroblog.dev</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mycroblog/theme/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/mycroblog/theme/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/mycroblog/theme/actions/workflows/deploy.yml"><img src="https://github.com/mycroblog/theme/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Deploy"></a>
+  <a href="https://github.com/mycroblog/theme/actions/workflows/contract.yml"><img src="https://github.com/mycroblog/theme/actions/workflows/contract.yml/badge.svg" alt="Contract with mycroblog/my"></a>
+  <a href="https://themes.mycroblog.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Fthemes.mycroblog.dev&label=themes.mycroblog.dev" alt="Site: themes.mycroblog.dev"></a>
+  <br>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code: MIT"></a>
+  <a href="themes/LICENSE"><img src="https://img.shields.io/badge/themes-CC0--1.0-lightgrey" alt="Themes: CC0 1.0"></a>
+  <a href="app/public/brand/README.md"><img src="https://img.shields.io/badge/brand-CC%20BY%204.0-lightgrey" alt="Brand: CC BY 4.0"></a>
+</p>
 
 A mycroblog theme overrides the design tokens a server lets its admins change (ADR-0059 of `mycroblog/my`): colors for
 light and dark, the type scale and fonts, corners, and the spinner's speed. There is no custom CSS. A server refuses a
@@ -62,4 +79,6 @@ Or start in the browser at <https://themes.mycroblog.dev/playground>. See [CONTR
 ## Licenses
 
 The code is [MIT](LICENSE). The themes under `themes/` are [CC0 1.0](themes/LICENSE): use them anywhere, no credit
-needed. mycroblog itself is AGPL-3.0; this repository holds none of its code, only the token contract as data.
+needed. The mycroblog wordmark and icon under `app/public/brand/` are by the mycroblog project under
+[CC BY 4.0](app/public/brand/LICENSE.txt), recolored in a rainbow ([what changed](app/public/brand/README.md)).
+mycroblog itself is AGPL-3.0; this repository holds none of its code, only the token contract as data.
