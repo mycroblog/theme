@@ -44,25 +44,18 @@
 .m-brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   padding: 0.25rem 0.5rem 0.75rem;
-  font-weight: 700;
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
 }
 
-.m-brand-mark {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  border-radius: var(--radius-control);
-  background: var(--color-accent);
-  flex: none;
+.m-logo {
+  block-size: 2.5rem;
+  inline-size: auto;
+  max-inline-size: 100%;
 }
 
-.m-brand-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.theme-scope[data-scheme="light"] .m-logo-dark,
+.theme-scope[data-scheme="dark"] .m-logo-light {
+  display: none;
 }
 
 .m-nav-item {
@@ -478,12 +471,15 @@
 }
 
 .m-compact .m-side,
-.m-compact .m-brand-name,
 .m-compact .m-nav-item > span:not(.m-badge),
 .m-compact .m-nav-item .m-badge,
 .m-compact .m-wide,
 .m-compact .m-header .m-tabs {
   display: none;
+}
+
+.m-compact .m-brand {
+  padding-inline: 0;
 }
 
 .m-compact .m-nav {

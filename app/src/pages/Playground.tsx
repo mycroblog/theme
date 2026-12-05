@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { colorTokens } from "../../../lib/contract.ts";
 import { validateDocument, type Scheme, type ThemeDocument, type TokenOverride } from "../../../lib/theme.ts";
-import { themeById, themes } from "../catalog.ts";
+import { logosOf, themeById, themes } from "../catalog.ts";
 import { ApplySection, ContrastTable, CopyButton, documentText } from "../parts.tsx";
 import { MockApp } from "../preview/MockApp.tsx";
 import { ThemeScope } from "../preview/ThemeScope.tsx";
@@ -49,7 +49,10 @@ export function Playground() {
   const [scheme, setScheme] = useState<Scheme>("light");
   const { doc, error } = useMemo(() => parse(text), [text]);
   const problems = useMemo(() => (doc === undefined ? [] : validateDocument(doc)), [doc]);
-  const tokens: TokenOverride[] = Array.isArray(doc?.tokens) ? doc.tokens.filter((t) => typeof t === "object") : [];
+  const tokens: TokenOverride[] = useMemo(
+    () => (Array.isArray(doc?.tokens) ? doc.tokens.filter((t) => typeof t === "object") : []),
+    [doc],
+  );
 
   useEffect(() => {
     document.title = "Playground — mycroblog themes";
@@ -65,6 +68,9 @@ export function Playground() {
     else next.push(updated);
     setText(documentText({ tokens: next }));
   };
+
+  // A theme a server refuses keeps the built-in wordmark: its colors may not even parse.
+  const logos = useMemo(() => logosOf(problems.length === 0 ? tokens : []), [problems, tokens]);
 
   const shareUrl = () => `${location.origin}/playground#t=${encode(JSON.stringify(doc ?? {}))}`;
 
@@ -175,7 +181,7 @@ export function Playground() {
             ))}
           </div>
           <ThemeScope tokens={tokens} scheme={scheme} className="stage-pane">
-            <MockApp compact />
+            <MockApp compact logos={logos} />
           </ThemeScope>
           <h2>Contrast</h2>
           <ContrastTable tokens={problems.some((p) => !p.path.startsWith("contrast")) ? [] : tokens} />

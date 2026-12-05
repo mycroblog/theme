@@ -73,14 +73,19 @@ const icons = {
 };
 
 /** The mock screen: a navigation column, a timeline with a composer, and a side column with a menu and a dialog. */
-export function MockApp({ compact = false }: { compact?: boolean }) {
+/**
+ * The mock screen. `logos` take the place of the mark at the top of the navigation, as a server shows its logo there
+ * (the dark logo on dark backgrounds), or the built-in wordmark while it has none; the server's name is only the link's
+ * label then, as on a server.
+ */
+export function MockApp({ compact = false, logos }: { compact?: boolean; logos: { light: string; dark: string } }) {
   return (
     <div className={`m-app ${compact ? "m-compact" : ""}`}>
       <nav className="m-nav" aria-label="Mock navigation">
-        <div className="m-brand">
-          <span className="m-brand-mark" aria-hidden="true" />
-          <span className="m-brand-name">example.social</span>
-        </div>
+        <span className="m-brand" role="img" aria-label="example.social">
+          <img className="m-logo m-logo-light" src={logos.light} alt="" />
+          <img className="m-logo m-logo-dark" src={logos.dark} alt="" />
+        </span>
         {(
           [
             ["home", "Home", true],
@@ -89,11 +94,11 @@ export function MockApp({ compact = false }: { compact?: boolean }) {
             ["user", "Profile", false],
             ["gear", "Settings", false],
           ] as const
-        ).map(([icon, label, current]) => (
+        ).map(([name, label, current]) => (
           <span key={label} className={`m-nav-item ${current ? "is-current" : ""}`}>
-            <Icon d={icons[icon]} />
+            <Icon d={icons[name]} />
             <span>{label}</span>
-            {icon === "bell" && <span className="m-badge">3</span>}
+            {name === "bell" && <span className="m-badge">3</span>}
           </span>
         ))}
         <button type="button" className="m-button m-primary m-wide">

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { stylesheet } from "../../../lib/theme.ts";
-import { themeById } from "../catalog.ts";
-import { ApplySection, ContrastTable, CopyButton, TokenTable } from "../parts.tsx";
+import { themeById, themeLogos } from "../catalog.ts";
+import { ApplySection, BrandSection, ContrastTable, CopyButton, TokenTable } from "../parts.tsx";
 import { MockApp } from "../preview/MockApp.tsx";
 import { ThemeScope } from "../preview/ThemeScope.tsx";
 import { Link } from "../router.tsx";
@@ -66,7 +66,7 @@ export function ThemePage({ id }: { id: string }) {
       <div className={`stage stage-${view}`}>
         {(view === "both" ? (["light", "dark"] as const) : [view]).map((scheme) => (
           <ThemeScope key={scheme} tokens={doc.tokens} scheme={scheme} className="stage-pane">
-            <MockApp compact={view === "both"} />
+            <MockApp compact={view === "both"} logos={themeLogos(theme)} />
           </ThemeScope>
         ))}
       </div>
@@ -74,6 +74,10 @@ export function ThemePage({ id }: { id: string }) {
       <section>
         <h2>Apply it</h2>
         <ApplySection id={theme.id} doc={doc} />
+      </section>
+      <section>
+        <h2>Icon and logo</h2>
+        <BrandSection theme={theme} />
       </section>
       <section>
         <h2>Contrast</h2>
